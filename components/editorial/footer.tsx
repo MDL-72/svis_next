@@ -1,0 +1,66 @@
+import SchoolPhoto from "@/components/editorial/school-photo";
+import Link from "next/link";
+import {
+  campusAddress,
+  extensionCampusAddress,
+  contactEmail,
+  facebookUrl,
+} from "@/lib/content/editorial";
+
+import { messengerUrl } from "@/lib/content/inquiry";
+
+const links = [
+  ["/about-us", "About"],
+  ["/academics", "Academics"],
+  ["/admissions", "Admissions"],
+  ["/scholarships", "Scholarships"],
+  ["/news-and-events", "News & Events"],
+  ["/campuses", "Campuses"],
+  ["/contact-us", "Contact"],
+];
+
+export default function EditorialFooter() {
+  return (
+    <footer className="school-footer">
+      <div className="shell foot-inner">
+        <div>
+          <Link className="brand" href="/">
+            <SchoolPhoto
+              src="/svis/logo.png"
+              alt="SVIS crest"
+              width={54}
+              height={54}
+            />
+            <div>
+              <strong>Spring of Virtue</strong>
+              <small>Integrated School, Inc.</small>
+            </div>
+          </Link>
+          <p>God-centered education in Taguig City since 2008.</p>
+        </div>
+        <div>
+          <h3>Explore SVIS</h3>
+          {links.map(([href, label]) => (
+            <Link key={href} href={href}>
+              {label}
+            </Link>
+          ))}
+        </div>
+        <div>
+          <h3>Connect with us</h3>
+          <p><strong>Main Campus</strong><br />{campusAddress}</p>
+          <p><strong>Extension Campus</strong><br />{extensionCampusAddress}</p>
+          <a href="tel:+639178389940">0917 838 9940</a>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          <a href={messengerUrl} target="_blank" rel="noopener noreferrer">Message us on Messenger</a>
+          <a href={facebookUrl} target="_blank" rel="noopener noreferrer">
+            Official Facebook page
+          </a>
+        </div>
+      </div>
+      <div className="shell foot-bottom">
+        © {new Date().getFullYear()} Spring of Virtue Integrated School, Inc.
+      </div>
+    </footer>
+  );
+}

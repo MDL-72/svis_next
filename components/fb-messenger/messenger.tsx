@@ -1,33 +1,9 @@
-import Script from "next/script";
+import { messengerUrl } from "@/lib/content/inquiry";
 
 export default function Messenger() {
   return (
-    <div>
-      <div id="fb-root" />
-      <div id="fb-customer-chat" className="fb-customerchat" />
-      <Script strategy="lazyOnload" id="fb">
-        {`
-          var chatbox = document.getElementById("fb-customer-chat");
-          chatbox.setAttribute("page_id", "484551888754393");
-          chatbox.setAttribute("attribution", "biz_inbox");
-
-          window.fbAsyncInit = function () {
-            FB.init({
-              xfbml: true,
-              version: "v15.0",
-            });
-          };
-
-          (function (d, s, id) {
-            var js, fjs = d.getElementsByTagName(s)[0];
-            if (d.getElementById(id)) return;
-            js = d.createElement(s);
-            js.id = id;
-            js.src = "https://connect.facebook.net/en_US/sdk/xfbml.customerchat.js";
-            fjs.parentNode.insertBefore(js, fjs);
-          })(document, "script", "facebook-jssdk");
-        `}
-      </Script>
-    </div>
+    <a href={messengerUrl} target="_blank" rel="noopener noreferrer" className="fixed bottom-4 right-4 z-50 rounded-md bg-[#15133c] px-5 py-3 text-sm font-semibold text-white shadow-md">
+      Message SVIS on Messenger
+    </a>
   );
 }

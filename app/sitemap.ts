@@ -1,19 +1,19 @@
 import type { MetadataRoute } from "next";
-
-const baseUrl = "https://www.springofvirtue.com";
+import { stories } from "@/lib/content/editorial";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
-    "",
+    "/",
     "/about-us",
     "/contact-us",
-    "/services",
-    "/projects",
+    "/academics",
+    "/admissions",
+    "/scholarships",
+    "/campuses",
     "/news-and-events",
+    ...stories.map(({ id }) => `/news-and-events/${id}`),
   ];
-
   return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
+    url: `https://www.springofvirtue.com${route}`,
   }));
 }

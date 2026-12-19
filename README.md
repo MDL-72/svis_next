@@ -32,3 +32,9 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+
+## Website inquiries through Messenger
+
+The admissions/contact pages use the official SVIS Messenger conversation link, `https://m.me/SVISofficial`. This replaces the retired Meta embedded customer chat widget and does not require an API key or mail service. Visitors can open the conversation directly or copy an optional prepared inquiry, paste it, and send it themselves. No form data is sent to the website server or included in the link. Telephone, email and the official Facebook page remain alternative contact channels.
+
+Before release, verify the link opens the correct school conversation on a logged-in Messenger app or web account. The website cannot verify whether the visitor sends a message or whether the school receives it.

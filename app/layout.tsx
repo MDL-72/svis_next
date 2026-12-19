@@ -1,19 +1,7 @@
 import type { Metadata } from "next";
-import { Montserrat, Roboto_Slab } from "next/font/google";
 import SiteLayout from "@/components/layout/site-layout";
 import "./globals.css";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
-
-const robotoSlab = Roboto_Slab({
-  subsets: ["latin"],
-  variable: "--font-roboto-slab",
-  display: "swap",
-});
+import "./editorial.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.springofvirtue.com"),
@@ -33,12 +21,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  ...(process.env.VERCEL_ENV === "preview" ? { robots: { index: false, follow: false } } : {}),
   openGraph: {
     type: "website",
     url: "https://www.springofvirtue.com/",
     title: "SVIS",
     description: "Spring of Virtue Integrated School, Inc.",
-    images: ["/hero.svg"],
+    images: ["/svis/culture.webp"],
   },
 };
 
@@ -47,8 +36,13 @@ const schoolJsonLd = {
   "@type": "School",
   name: "Spring of Virtue Integrated School, Inc.",
   url: "https://www.springofvirtue.com",
-  logo: "https://www.springofvirtue.com/logo.png",
-  image: "https://www.springofvirtue.com/hero.svg",
+  logo: "https://www.springofvirtue.com/svis/logo.png",
+  image: "https://www.springofvirtue.com/svis/culture.webp",
+  sameAs: ["https://www.facebook.com/SVISofficial"],
+  location: [
+    { "@type": "Place", name: "Main Campus", address: { "@type": "PostalAddress", streetAddress: "Blk 25 Lot 1 Phase 2 Pinagsama Village, Western Bicutan", addressLocality: "Taguig City", addressCountry: "PH" } },
+    { "@type": "Place", name: "Extension Campus", address: { "@type": "PostalAddress", streetAddress: "Blk 33 Lot 14 Phase 2 Pinagsama Village", addressLocality: "Taguig City", addressCountry: "PH" } },
+  ],
   telephone: "+63-2-88961384",
   email: "springofvirtue08@yahoo.com",
   address: {
@@ -65,7 +59,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${robotoSlab.variable}`}>
+    <html lang="en">
       <body>
         <script
           type="application/ld+json"
