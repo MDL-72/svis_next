@@ -1,18 +1,16 @@
-import SiteNav from "@/components/layout/site-nav";
-import SiteFooter from "@/components/layout/site-footer";
-import Messenger from "@/components/fb-messenger/messenger";
+import EditorialHeader from "@/components/editorial/header";
+import EditorialFooter from "@/components/editorial/footer";
 
-type SiteLayoutProps = {
+export default function SiteLayout({
+  children,
+}: {
   children: React.ReactNode;
-};
-
-export default function SiteLayout({ children }: SiteLayoutProps) {
+}) {
   return (
-    <>
-      <SiteNav />
-      <main>{children}</main>
-      <Messenger />
-      <SiteFooter />
-    </>
+    <div className="site b full-site svis-editorial">
+      <EditorialHeader />
+      <main id="main-content">{children}</main>
+      <EditorialFooter />
+    </div>
   );
 }
