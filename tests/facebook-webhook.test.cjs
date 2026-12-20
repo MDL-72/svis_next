@@ -1,0 +1,20 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const { createHmac } = require("node:crypto");
+const { validSignature, relevantEvent } = require("../lib/facebook/validation.ts");
+
+test("validates exact raw body signature and rejects tampering", () => {
+  const raw = '{"object":"page"}';
+  const signature = "sha256=" + createHmac("sha256", "test-only").update(raw).digest("hex");
+  assert.equal(validSignature(raw, signature, "test-only"), true);
+  assert.equal(validSignature(raw + " ", signature, "test-only"), false);
+  assert.equal(validSignature(raw, null, "test-only"), false);
+});
+test("only post changes for configured Page trigger refresh", () => {
+  const event = (item, verb, id = "123") => ({object:"page",entry:[{id,changes:[{field:"feed",value:{item,verb}}]}]});
+  for (const verb of ["add","edited","remove"]) assert.equal(relevantEvent(event("post",verb),"123"),true);
+  assert.equal(relevantEvent(event("comment","add"),"123"),false);
+  assert.equal(relevantEvent(event("reaction","add"),"123"),false);
+  assert.equal(relevantEvent(event("post","add","456"),"123"),false);
+  assert.equal(relevantEvent(null,"123"),false);
+});

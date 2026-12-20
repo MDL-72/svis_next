@@ -1,6 +1,7 @@
 import SchoolPhoto from "@/components/editorial/school-photo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getPublishedStories } from "@/lib/facebook/sync";
 import NewsArchive from "@/components/editorial/news-archive";
 
 export const metadata: Metadata = {
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
   openGraph: { type: "website", title: "News & Events", description: "School updates, achievements and events from SVIS.", url: "/news-and-events", siteName: "Spring of Virtue Integrated School", images: ["/svis/culture.webp"] },
 };
 
-export default function Page() {
+export default async function Page() {
+  const stories = await getPublishedStories();
   return (
     <>
       <section className={"subhero navy-hero"}>
@@ -45,7 +47,7 @@ export default function Page() {
       </section>
       <section className={"section"}>
         <div className={"shell"}>
-          <NewsArchive />
+          <NewsArchive stories={stories} />
           <div className={"news-more"}>
             <a
               className={"button"}

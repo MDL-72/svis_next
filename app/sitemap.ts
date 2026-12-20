@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
-import { stories } from "@/lib/content/editorial";
+import { getPublishedStories } from "@/lib/facebook/sync";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const stories = await getPublishedStories();
   const routes = [
     "/",
     "/about-us",

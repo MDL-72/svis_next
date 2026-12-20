@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { stories } from "@/lib/content/editorial";
+import { getPublishedStories } from "@/lib/facebook/sync";
 
-export default function HomeNews() {
+export default async function HomeNews() {
+  const stories = await getPublishedStories();
   return (
     <section className="school-updates section" id="updates">
       <div className="shell">
