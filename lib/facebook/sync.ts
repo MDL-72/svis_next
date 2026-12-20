@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import type { Story } from "@/lib/content/editorial";
 import { stories } from "@/lib/content/editorial";
 import { redisCredentials } from "@/lib/facebook/storage-config";
+import { filterSnapshotPosts, SNAPSHOT_TTL_SECONDS } from "@/lib/facebook/snapshot-policy";
 
 const SNAPSHOT_KEY = "svis:facebook:published:v1";
 const HIDDEN_KEY = "svis:facebook:hidden:v1";
@@ -69,13 +70,16 @@ export async function refreshFacebookPosts() {
   const json = await response.json();
   if (!Array.isArray(json.data) || json.error) throw new Error("Unexpected Facebook response");
   const posts = [...new Map<string, Story>(json.data.map((p: Post) => postToStory(p, pageId)).filter((p: Story | null): p is Story => !!p).map((p: Story) => [p.id, p])).values()];
-  const snapshot: Snapshot = { syncedAt: new Date().toISOString(), posts };
-  await redis(["SET", SNAPSHOT_KEY, JSON.stringify(snapshot)]);
+  // Excluded records should not remain in the next persisted snapshot.
+  const hiddenIds = await redis<string[]>(["SMEMBERS", HIDDEN_KEY]);
+  const retained = filterSnapshotPosts(posts, hiddenIds);
+  const snapshot: Snapshot = { syncedAt: new Date().toISOString(), posts: retained };
+  await redis(["SET", SNAPSHOT_KEY, JSON.stringify(snapshot), "EX", SNAPSHOT_TTL_SECONDS]);
   revalidatePath("/");
   revalidatePath("/news-and-events");
   revalidatePath("/news-and-events/[id]", "page");
   revalidatePath("/sitemap.xml");
-  return posts.length;
+  return retained.length;
 }
 
 export async function getPublishedStories(): Promise<Story[]> {

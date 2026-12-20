@@ -26,3 +26,11 @@ test("uses a complete Vercel Marketplace credential pair and never mixes stores"
   assert.deepEqual(redisCredentials({ UPSTASH_REDIS_REST_URL: "https://test.invalid", UPSTASH_REDIS_REST_TOKEN: "test" }), {url:"https://test.invalid",token:"test"});
   assert.equal(redisCredentials({}), null);
 });
+
+const { filterSnapshotPosts, SNAPSHOT_TTL_SECONDS } = require("../lib/facebook/snapshot-policy.ts");
+test("suppressed records are not retained in snapshots, and stale snapshots have a bounded TTL", () => {
+  const posts = [{ id: "fb-1_2", detail: "allowed" }, { id: "fb-1_3", detail: "excluded" }];
+  assert.deepEqual(filterSnapshotPosts(posts, ["fb-1_3"]), [posts[0]]);
+  assert.deepEqual(filterSnapshotPosts(posts, []), posts);
+  assert.equal(SNAPSHOT_TTL_SECONDS, 604800);
+});

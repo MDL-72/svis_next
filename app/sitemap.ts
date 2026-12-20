@@ -12,6 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/scholarships",
     "/campuses",
     "/news-and-events",
+    "/privacy-policy",
+    "/data-deletion",
     ...stories.map(({ id }) => `/news-and-events/${id}`),
   ];
   return routes.map((route) => ({

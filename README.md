@@ -91,3 +91,32 @@ to publish posts, manage comments, access messages, or administer other Pages.
 
 Run `node --experimental-strip-types --test tests/facebook-webhook.test.cjs`
 for the webhook signature and event filtering tests.
+
+### Privacy notice and deletion requests
+
+Before activating the public Facebook feed, obtain the school's approval of
+the website privacy notice at `/privacy-policy`, deletion instructions at
+`/data-deletion`, and imported content (particularly posts about children).
+Confirm the school's designated privacy contact, lawful bases, retention of
+communications and service logs, and service-provider arrangements. The
+published school office contact is the proposed privacy intake channel until
+the school confirms a dedicated contact. A general school privacy notice is
+outside these website-specific pages.
+
+Set the Meta app's Privacy Policy URL to
+`https://www.springofvirtue.com/privacy-policy` and the Data Deletion
+Instructions URL to `https://www.springofvirtue.com/data-deletion` only after
+approval and public deployment.
+
+For a verified removal request concerning a synced post, identify the
+specific `fb-<page-id>_<post-id>` from its website link, add it to the
+existing Redis suppression set, then invoke the authenticated reconciliation
+job and confirm the relevant post is no longer in the new snapshot, sitemap
+or website. Never put private information or credentials in logs or tickets.
+Keep only the identifier needed to prevent re-import; review the suppression
+set as appropriate. A suppressed entry is excluded from subsequent snapshots,
+and snapshots expire seven days after the most recent successful sync.
+If a full app disconnection/deletion is authorized, unsubscribe the app from
+the Page, revoke the relevant credentials, disable sync and remove the
+integration's snapshot and other data as appropriate. Do not delete unrelated
+school records or the original Facebook post without separate authorization.
