@@ -38,3 +38,56 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/deploym
 The admissions/contact pages use the official SVIS Messenger conversation link, `https://m.me/SVISofficial`. This replaces the retired Meta embedded customer chat widget and does not require an API key or mail service. Visitors can open the conversation directly or copy an optional prepared inquiry, paste it, and send it themselves. No form data is sent to the website server or included in the link. Telephone, email and the official Facebook page remain alternative contact channels.
 
 Before release, verify the link opens the correct school conversation on a logged-in Messenger app or web account. The website cannot verify whether the visitor sends a message or whether the school receives it.
+
+## Facebook Page synchronization (Phase 2, disabled by default)
+
+Meta app: **SVIS Website Sync** (ID 29906699712298750). The app is unpublished;
+`pages_read_engagement` and `pages_manage_metadata` have been added for
+testing, and `pages_show_list` is already present. Do not request permissions
+to publish posts, manage comments, access messages, or administer other Pages.
+
+### Required setup
+
+1. Authorize the official SVIS Page only using an authorized Page administrator.
+   Verify the Page ID and that Graph API access to its `published_posts` works.
+   Generate and securely store the appropriate Page access token.
+2. Set up an Upstash Redis instance and link it to the project. Review the
+   provider's plan before provisioning. Vercel Marketplace injects
+   `KV_REST_API_URL` and `KV_REST_API_TOKEN`; standalone Upstash may use
+   `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Keep the pair
+   connected exclusively to production.
+3. Configure the server-only variables shown in `.env.example` in Vercel.
+   Use secrets for tokens and app secret. Never commit values or send them
+   in chat. Leave `FACEBOOK_SYNC_ENABLED=false`.
+4. Deploy to an accessible SSL endpoint and configure the Meta Page webhook
+   callback at `/api/facebook/webhook` using the configured verification token.
+   Subscribe the Page and app to the `feed` field.
+5. Run the initial sync through the authenticated `/api/facebook/reconcile`
+   endpoint (header `Authorization: Bearer <CRON_SECRET>`). Verify the
+   imported public text and original links before enabling the feature.
+6. After review set `FACEBOOK_SYNC_ENABLED=true`. Redeploy to apply changed
+   environment variables. The daily Vercel cron in `vercel.json` invokes the
+   reconcile endpoint at 00:00 UTC (08:00 Manila time), as a fallback if a
+   webhook is missed. Monitor the Page token expiry; renew before February 18,
+   2027, or if Meta revokes access earlier.
+
+### Behavior and limits
+
+- Only official Page-published text posts are fetched, at most 50 per sync.
+- Photo-only posts are skipped; images are not downloaded or republished.
+- Updates and removals are reflected when the next full snapshot succeeds;
+  previously curated local stories are preserved.
+- Failed syncs preserve the last successful persistent snapshot. If the
+  store is inaccessible, the site falls back to the curated archive.
+- No duplicate record IDs; exact original-link matches against curated
+  stories are excluded. Alternate Facebook URL aliases may still duplicate
+  a curated story.
+- To hide an imported story, add its `fb-<page-id>_<post-id>` to Redis set
+  `svis:facebook:hidden:v1`. Remove it from that set to restore it.
+  This is an operator-only control for now, not an admin UI.
+- Webhook and reconcile authentication are required. The app does not log
+  Graph credentials or payloads. Never enable the public feed before a school
+  content/consent review, particularly for posts about students.
+
+Run `node --experimental-strip-types --test tests/facebook-webhook.test.cjs`
+for the webhook signature and event filtering tests.

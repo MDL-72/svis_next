@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { stories } from "@/lib/content/editorial";
+import { getPublishedStories } from "@/lib/facebook/sync";
 import NewsCard from "@/components/editorial/news-card";
 
 type Props = { params: Promise<{ id: string }> };
@@ -11,7 +12,7 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const story = stories.find((item) => item.id === id);
+  const story = (await getPublishedStories()).find((item) => item.id === id);
   if (!story) return {};
   return {
     title: story.title,
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function StoryPage({ params }: Props) {
   const { id } = await params;
+  const stories = await getPublishedStories();
   const story = stories.find((item) => item.id === id);
   if (!story) notFound();
   return (

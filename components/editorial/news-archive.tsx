@@ -1,17 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { stories } from "@/lib/content/editorial";
+import type { Story } from "@/lib/content/editorial";
 import NewsCard from "./news-card";
 
 const categories = [
   "All",
+  "Announcements",
   "Student life",
   "Achievements",
   "Events",
   "Community",
 ];
-export default function NewsArchive() {
+export default function NewsArchive({ stories }: { stories: Story[] }) {
   const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
   const filtered = stories.filter(
