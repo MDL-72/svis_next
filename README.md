@@ -58,14 +58,14 @@ to publish posts, manage comments, access messages, or administer other Pages.
    connected exclusively to production.
 3. Configure the server-only variables shown in `.env.example` in Vercel.
    Use secrets for tokens and app secret. Never commit values or send them
-   in chat. Leave `FACEBOOK_SYNC_ENABLED=false`.
+   in chat. Leave `FACEBOOK_ANNOUNCEMENTS_ENABLED=false`.
 4. Deploy to an accessible SSL endpoint and configure the Meta Page webhook
    callback at `/api/facebook/webhook` using the configured verification token.
    Subscribe the Page and app to the `feed` field.
 5. Run the initial sync through the authenticated `/api/facebook/reconcile`
    endpoint (header `Authorization: Bearer <CRON_SECRET>`). Verify the
-   imported public text and original links before enabling the feature.
-6. After review set `FACEBOOK_SYNC_ENABLED=true`. Redeploy to apply changed
+   selected announcement categories and original links before enabling the feature.
+6. After checking the filtered selection set `FACEBOOK_ANNOUNCEMENTS_ENABLED=true`. Redeploy to apply changed
    environment variables. The daily Vercel cron in `vercel.json` invokes the
    reconcile endpoint at 00:00 UTC (08:00 Manila time), as a fallback if a
    webhook is missed. Monitor the Page token expiry; renew before February 18,
@@ -73,8 +73,9 @@ to publish posts, manage comments, access messages, or administer other Pages.
 
 ### Behavior and limits
 
-- Only official Page-published text posts are fetched, at most 50 per sync.
-- Photo-only posts are skipped; images are not downloaded or republished.
+- The sync inspects up to 50 recent official Page posts. Only clear admissions, scholarship deadline, class suspension, and office schedule notices qualify automatically. Unclear posts and obvious personal-detail signals are excluded.
+- Only category, Page/post ID, and timestamp are stored in the new snapshot. Public pages use fixed labels and link to the original post. Captions and media are not copied. No old unfiltered snapshot is read.
+- Public class and office notices expire after two days; admissions and scholarship notices after fourteen days.
 - Updates and removals are reflected when the next full snapshot succeeds;
   previously curated local stories are preserved.
 - Failed syncs preserve the last successful persistent snapshot. If the
@@ -96,7 +97,7 @@ for the webhook signature and event filtering tests.
 
 Before activating the public Facebook feed, obtain the school's approval of
 the website privacy notice at `/privacy-policy`, deletion instructions at
-`/data-deletion`, and imported content (particularly posts about children).
+`/data-deletion`, and the filtered publication policy (particularly for posts about children).
 Confirm the school's designated privacy contact, lawful bases, retention of
 communications and service logs, and service-provider arrangements. The
 published school office contact is the proposed privacy intake channel until
