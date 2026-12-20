@@ -34,3 +34,39 @@ test("suppressed records are not retained in snapshots, and stale snapshots have
   assert.deepEqual(filterSnapshotPosts(posts, []), posts);
   assert.equal(SNAPSHOT_TTL_SECONDS, 604800);
 });
+
+const { selectAnnouncement, readAnnouncement, announcementToStory } = require("../lib/facebook/snapshot-policy.ts");
+test("recognizes actionable school headings without tags or a manual allowlist", () => {
+  for (const [caption, kind] of [
+    ["📣 ENROLLMENT IS NOW OPEN!\nSee the office for details.", "admissions"],
+    ["TLC Scholarship Application Deadline\nSee the announcement.", "scholarship"],
+    ["ADVISORY: WALANG PASOK\nPlease check the official announcement.", "classes"],
+    ["Office Hours\nOur office is open during regular hours.", "office"],
+  ]) assert.equal(selectAnnouncement(caption), kind);
+});
+test("skips celebrations, unrelated posts, bare topics and obvious personal details", () => {
+  for (const caption of [
+    "Happy birthday! Enrollment opens soon.",
+    "School fair\nVisit us during office hours.",
+    "Enrollment",
+    "Office Advisory\nList of students: Example Name",
+    "No classes\nContact: 0917 123 4567",
+    "Scholarship Deadline\nCongratulations to the winners",
+    "Admissions Update\nContact Ms. Example",
+    "",
+  ]) assert.equal(selectAnnouncement(caption), null);
+});
+test("public reads reject old snapshots, other Pages and stale operational notices", () => {
+  const now = Date.parse("2026-12-20T09:00:00Z");
+  const base = { id: "fb-123_45", timestamp: "2026-12-19T09:00:00Z", kind: "classes" };
+  assert.deepEqual(readAnnouncement({...base, detail: "not copied"}, "123", now), base);
+  assert.equal(readAnnouncement({...base, kind: undefined}, "123", now), null);
+  assert.equal(readAnnouncement({...base, kind: "constructor"}, "123", now), null);
+  assert.equal(readAnnouncement(base, "321", now), null);
+  assert.equal(readAnnouncement({...base, timestamp: "2026-12-16T09:00:00Z"}, "123", now), null);
+  const story = announcementToStory({...base, detail: "not copied", href: "https://unrelated.invalid"});
+  assert.equal(story.href, "https://www.facebook.com/123/posts/45");
+  assert.equal(story.img, null);
+  assert.equal(story.title, "Class suspension notice");
+  assert.doesNotMatch(JSON.stringify(story), /not copied|unrelated/);
+});
