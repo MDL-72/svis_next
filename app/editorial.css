@@ -1948,3 +1948,56 @@ html {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Public privacy and data deletion notices */
+.svis-editorial .privacy-content {
+  max-width: 780px;
+  color: #37465a;
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.svis-editorial .privacy-content section + section {
+  margin-top: 38px;
+}
+.svis-editorial .privacy-content h2 {
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  line-height: 1.2;
+  color: var(--navy);
+  margin: 0 0 14px;
+}
+.svis-editorial .privacy-content p,
+.svis-editorial .privacy-content li {
+  margin: 0 0 14px;
+}
+.svis-editorial .privacy-content ul {
+  list-style: disc;
+  padding-inline-start: 1.5rem;
+  margin: 0 0 18px;
+}
+.svis-editorial .privacy-content a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.svis-editorial .privacy-content address {
+  font-style: normal;
+  line-height: 1.8;
+}
+.svis-editorial .foot-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 24px;
+}
+.svis-editorial .footer-privacy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.svis-editorial .footer-privacy a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

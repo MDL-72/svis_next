@@ -59,7 +59,11 @@ export default function EditorialFooter() {
         </div>
       </div>
       <div className="shell foot-bottom">
-        © {new Date().getFullYear()} Spring of Virtue Integrated School, Inc.
+        <span>© {new Date().getFullYear()} Spring of Virtue Integrated School, Inc.</span>
+        <nav className="footer-privacy" aria-label="Privacy">
+          <Link href="/privacy-policy">Privacy policy</Link>
+          <Link href="/data-deletion">Data deletion</Link>
+        </nav>
       </div>
     </footer>
   );

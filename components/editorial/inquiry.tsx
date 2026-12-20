@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { academicLevels, facebookUrl } from "@/lib/content/editorial";
 import { inquiryTopics, inquiryCampuses, inquiryYears, messengerUrl, buildInquiryMessage } from "@/lib/content/inquiry";
 
@@ -36,7 +37,7 @@ function InquiryForm({ kind }: { kind: Kind }) {
       <a className="button messenger-primary" href={messengerUrl} target="_blank" rel="noopener noreferrer">
         Message SVIS on Messenger
       </a>
-      <p className="messenger-hint">Opens the official school chat. You can also prepare a message below.</p>
+      <p className="messenger-hint">Opens the official school chat. You can also prepare a message below. Read our <Link className="text-link" href="/privacy-policy">website privacy policy</Link>.</p>
       <form onSubmit={prepare} onChange={() => { setDraft(""); setStatus(""); }}>
         {admissions ? (
           <>
