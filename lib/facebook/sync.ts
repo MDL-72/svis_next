@@ -1,14 +1,15 @@
 import "server-only";
 import { revalidatePath } from "next/cache";
 import type { Story } from "@/lib/content/editorial";
+import type { Announcement } from "@/lib/facebook/snapshot-policy";
 import { stories } from "@/lib/content/editorial";
 import { redisCredentials } from "@/lib/facebook/storage-config";
-import { filterSnapshotPosts, SNAPSHOT_TTL_SECONDS } from "@/lib/facebook/snapshot-policy";
+import { announcementToStory, filterSnapshotPosts, readAnnouncement, selectAnnouncement, SNAPSHOT_TTL_SECONDS } from "@/lib/facebook/snapshot-policy";
 
-const SNAPSHOT_KEY = "svis:facebook:published:v1";
+const SNAPSHOT_KEY = "svis:facebook:announcements:v2";
 const HIDDEN_KEY = "svis:facebook:hidden:v1";
 const MAX_POSTS = 50;
-type Snapshot = { syncedAt: string; posts: Story[] };
+type Snapshot = { syncedAt: string; posts: Announcement[] };
 
 function redisConfigured() {
   return redisCredentials(process.env) !== null;
@@ -31,27 +32,10 @@ export function syncConfigured() {
   return redisConfigured() && !!(process.env.FACEBOOK_PAGE_ID && process.env.FACEBOOK_PAGE_ACCESS_TOKEN && process.env.FACEBOOK_GRAPH_VERSION);
 }
 
-type Post = { id?: unknown; message?: unknown; permalink_url?: unknown; created_time?: unknown };
-function postToStory(post: Post, pageId: string): Story | null {
-  if (typeof post.id !== "string" || !post.id.startsWith(pageId + "_") || !/^\d+_\d+$/.test(post.id)) return null;
-  if (typeof post.message !== "string" || typeof post.permalink_url !== "string" || typeof post.created_time !== "string") return null;
-  const message = post.message.trim();
-  if (!message) return null; // Image-only posts require editorial review; do not copy media.
-  let link: URL;
-  try { link = new URL(post.permalink_url); } catch { return null; }
-  if (link.protocol !== "https:" || !["www.facebook.com", "facebook.com", "m.facebook.com"].includes(link.hostname)) return null;
-  const date = new Date(post.created_time);
-  if (!Number.isFinite(date.getTime())) return null;
-  const title = message.split(/\r?\n/).find(line => line.trim())!.trim();
-  return {
-    id: "fb-" + post.id,
-    date: new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "Asia/Manila" }).format(date),
-    title: title.length > 100 ? title.slice(0, 97) + "…" : title,
-    type: "School update", category: "Announcements",
-    summary: message.length > 240 ? message.slice(0, 237) + "…" : message,
-    href: link.href, img: null,
-    detail: message.slice(0, 10000),
-  };
+type Post = { id?: unknown; message?: unknown; created_time?: unknown };
+function selectPost(post: Post, pageId: string): Announcement | null {
+  if (typeof post.id !== "string") return null;
+  return readAnnouncement({ id: "fb-" + post.id, kind: selectAnnouncement(post.message), timestamp: post.created_time }, pageId);
 }
 
 export async function refreshFacebookPosts() {
@@ -60,7 +44,7 @@ export async function refreshFacebookPosts() {
   const version = process.env.FACEBOOK_GRAPH_VERSION!;
   if (!/^\d+$/.test(pageId) || !/^v\d+\.\d+$/.test(version)) throw new Error("Invalid Facebook configuration");
   const url = new URL(`https://graph.facebook.com/${version}/${pageId}/published_posts`);
-  url.searchParams.set("fields", "id,message,created_time,permalink_url");
+  url.searchParams.set("fields", "id,message,created_time");
   url.searchParams.set("limit", String(MAX_POSTS));
   const response = await fetch(url, {
     headers: { Authorization: "Bearer " + process.env.FACEBOOK_PAGE_ACCESS_TOKEN },
@@ -69,7 +53,7 @@ export async function refreshFacebookPosts() {
   if (!response.ok) throw new Error("Facebook Graph API request failed");
   const json = await response.json();
   if (!Array.isArray(json.data) || json.error) throw new Error("Unexpected Facebook response");
-  const posts = [...new Map<string, Story>(json.data.map((p: Post) => postToStory(p, pageId)).filter((p: Story | null): p is Story => !!p).map((p: Story) => [p.id, p])).values()];
+  const posts = [...new Map<string, Announcement>(json.data.map((p: Post) => p && selectPost(p, pageId)).filter((p: Announcement | null): p is Announcement => !!p).map((p: Announcement) => [p.id, p])).values()];
   // Excluded records should not remain in the next persisted snapshot.
   const hiddenIds = await redis<string[]>(["SMEMBERS", HIDDEN_KEY]);
   const retained = filterSnapshotPosts(posts, hiddenIds);
@@ -83,14 +67,17 @@ export async function refreshFacebookPosts() {
 }
 
 export async function getPublishedStories(): Promise<Story[]> {
-  if (process.env.FACEBOOK_SYNC_ENABLED !== "true" || !redisConfigured()) return stories;
+  if (process.env.FACEBOOK_ANNOUNCEMENTS_ENABLED !== "true" || !process.env.FACEBOOK_PAGE_ID || !redisConfigured()) return stories;
   try {
     const [raw, hidden] = await Promise.all([redis<string | null>(["GET", SNAPSHOT_KEY]), redis<string[]>(["SMEMBERS", HIDDEN_KEY])]);
     if (!raw) return stories;
-    const snapshot = JSON.parse(raw) as Snapshot;
+    const snapshot = JSON.parse(raw) as Partial<Snapshot>;
+    if (!Array.isArray(snapshot.posts)) return stories;
+    const posts = snapshot.posts.map(post => readAnnouncement(post, process.env.FACEBOOK_PAGE_ID!))
+      .filter((post): post is Announcement => post !== null).map(announcementToStory);
     const hiddenIds = new Set(hidden);
     const curatedLinks = new Set(stories.map(s => s.href));
-    return [...snapshot.posts.filter(s => !hiddenIds.has(s.id) && !curatedLinks.has(s.href)), ...stories.filter(s => !hiddenIds.has(s.id))];
+    return [...posts.filter(s => !hiddenIds.has(s.id) && !curatedLinks.has(s.href)), ...stories.filter(s => !hiddenIds.has(s.id))];
   } catch {
     console.error("Failed to read Facebook news snapshot");
     return stories;
