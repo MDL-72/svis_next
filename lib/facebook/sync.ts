@@ -2,6 +2,7 @@ import "server-only";
 import { revalidatePath } from "next/cache";
 import type { Story } from "@/lib/content/editorial";
 import { stories } from "@/lib/content/editorial";
+import { redisCredentials } from "@/lib/facebook/storage-config";
 
 const SNAPSHOT_KEY = "svis:facebook:published:v1";
 const HIDDEN_KEY = "svis:facebook:hidden:v1";
@@ -9,12 +10,12 @@ const MAX_POSTS = 50;
 type Snapshot = { syncedAt: string; posts: Story[] };
 
 function redisConfigured() {
-  return !!(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
+  return redisCredentials(process.env) !== null;
 }
 async function redis<T>(command: Array<string | number>): Promise<T> {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) throw new Error("Facebook snapshot store not configured");
+  const credentials = redisCredentials(process.env);
+  if (!credentials) throw new Error("Facebook snapshot store not configured");
+  const { url, token } = credentials;
   const response = await fetch(url, {
     method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
     body: JSON.stringify(command), cache: "no-store", signal: AbortSignal.timeout(10000),

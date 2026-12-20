@@ -18,3 +18,11 @@ test("only post changes for configured Page trigger refresh", () => {
   assert.equal(relevantEvent(event("post","add","456"),"123"),false);
   assert.equal(relevantEvent(null,"123"),false);
 });
+
+const { redisCredentials } = require("../lib/facebook/storage-config.ts");
+test("uses a complete Vercel Marketplace credential pair and never mixes stores", () => {
+  assert.deepEqual(redisCredentials({ KV_REST_API_URL: "https://test.invalid", KV_REST_API_TOKEN: "test" }), {url:"https://test.invalid",token:"test"});
+  assert.equal(redisCredentials({ UPSTASH_REDIS_REST_URL: "https://test.invalid", KV_REST_API_TOKEN: "test" }), null);
+  assert.deepEqual(redisCredentials({ UPSTASH_REDIS_REST_URL: "https://test.invalid", UPSTASH_REDIS_REST_TOKEN: "test" }), {url:"https://test.invalid",token:"test"});
+  assert.equal(redisCredentials({}), null);
+});

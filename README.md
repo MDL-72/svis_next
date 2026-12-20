@@ -52,7 +52,10 @@ to publish posts, manage comments, access messages, or administer other Pages.
    Verify the Page ID and that Graph API access to its `published_posts` works.
    Generate and securely store the appropriate Page access token.
 2. Set up an Upstash Redis instance and link it to the project. Review the
-   provider's plan before provisioning. Use the REST URL and token.
+   provider's plan before provisioning. Vercel Marketplace injects
+   `KV_REST_API_URL` and `KV_REST_API_TOKEN`; standalone Upstash may use
+   `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Keep the pair
+   connected exclusively to production.
 3. Configure the server-only variables shown in `.env.example` in Vercel.
    Use secrets for tokens and app secret. Never commit values or send them
    in chat. Leave `FACEBOOK_SYNC_ENABLED=false`.
@@ -63,8 +66,10 @@ to publish posts, manage comments, access messages, or administer other Pages.
    endpoint (header `Authorization: Bearer <CRON_SECRET>`). Verify the
    imported public text and original links before enabling the feature.
 6. After review set `FACEBOOK_SYNC_ENABLED=true`. Redeploy to apply changed
-   environment variables. Configure a daily Vercel cron invoking the reconcile
-   endpoint as a fallback if a webhook is missed.
+   environment variables. The daily Vercel cron in `vercel.json` invokes the
+   reconcile endpoint at 00:00 UTC (08:00 Manila time), as a fallback if a
+   webhook is missed. Monitor the Page token expiry; renew before February 18,
+   2027, or if Meta revokes access earlier.
 
 ### Behavior and limits
 
