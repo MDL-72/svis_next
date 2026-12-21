@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { storyDestination } from "@/lib/content/editorial";
 import { getPublishedStories } from "@/lib/facebook/sync";
 
 export default async function HomeNews() {
@@ -16,25 +17,29 @@ export default async function HomeNews() {
           </Link>
         </div>
         <div className="update-list">
-          {stories.slice(0, 4).map((story) => (
-            <article key={story.id}>
-              <div className="update-meta">
-                <time>{story.date}</time>
-                <span>{story.type}</span>
-              </div>
-              <div>
-                <h3>
-                  <Link href={`/news-and-events/${story.id}`}>
-                    {story.title}
-                  </Link>
-                </h3>
-                <p>{story.summary}</p>
-              </div>
-              <Link className="text-link" href={`/news-and-events/${story.id}`}>
-                Read story
-              </Link>
-            </article>
-          ))}
+          {stories.slice(0, 4).map((story) => {
+            const { href, external } = storyDestination(story);
+            const sourceProps = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+            return (
+              <article key={story.id}>
+                <div className="update-meta">
+                  <time>{story.date}</time>
+                  <span>{story.type}</span>
+                </div>
+                <div>
+                  <h3>
+                    <Link href={href} {...sourceProps}>
+                      {story.title}
+                    </Link>
+                  </h3>
+                  <p>{story.summary}</p>
+                </div>
+                <Link className="text-link" href={href} {...sourceProps}>
+                  {external ? "View official post" : "Read story"}
+                </Link>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

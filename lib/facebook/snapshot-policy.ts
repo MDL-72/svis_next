@@ -70,6 +70,7 @@ export function announcementToStory(post: Announcement) {
     summary: "See the official Facebook announcement for the latest details.",
     href: "https://www.facebook.com/" + pageId + "/posts/" + postId,
     img: null,
+    sourceOnly: true,
     detail: "The school published this notice on its official Facebook page.",
   };
 }
