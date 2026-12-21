@@ -1,13 +1,13 @@
 import SchoolPhoto from "@/components/editorial/school-photo";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Scholarships",
-  description: "Explore financial assistance available through SVIS.",
-  alternates: { canonical: "/scholarships" },
-  openGraph: { type: "website", title: "Scholarships", description: "Explore financial assistance available through SVIS.", url: "/scholarships", siteName: "Spring of Virtue Integrated School", images: ["/svis/culture.webp"] },
-};
+export const metadata = pageMetadata({
+  title: "ESC, SHS Voucher & TLC Scholarships in Taguig | SVIS",
+  description: "Explore ESC tuition assistance, Senior High School vouchers and the TLC Scholarship Program at SVIS in Taguig. Contact the school for eligibility.",
+  path: "/scholarships",
+  image: "/svis/svis-junior-high-2026.webp",
+});
 
 export default function Page() {
   return (

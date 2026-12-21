@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { contactEmail, campusAddress } from "@/lib/content/editorial";
 
-export const metadata: Metadata = {
-  title: "Data Deletion Instructions",
+export const metadata = pageMetadata({
+  title: "Data Deletion Instructions | SVIS",
   description: "Request the removal or deletion of information held by the SVIS website and its Facebook Page integration.",
-  alternates: { canonical: "/data-deletion" },
-};
+  path: "/data-deletion",
+  image: "/svis/culture.webp",
+});
 
 export default function DataDeletion() {
   return (

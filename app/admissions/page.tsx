@@ -1,14 +1,14 @@
 import SchoolPhoto from "@/components/editorial/school-photo";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { AdmissionsInquiry } from "@/components/editorial/inquiry";
 
-export const metadata: Metadata = {
-  title: "Admissions",
-  description: "Plan your next school year and contact SVIS on Messenger.",
-  alternates: { canonical: "/admissions" },
-  openGraph: { type: "website", title: "Admissions", description: "Plan your next school year and contact SVIS on Messenger.", url: "/admissions", siteName: "Spring of Virtue Integrated School", images: ["/svis/culture.webp"] },
-};
+export const metadata = pageMetadata({
+  title: "Admissions 2027–2028 in Taguig | SVIS",
+  description: "Planning enrollment for SY 2027–2028? Explore Kindergarten to Grade 12 at SVIS in Taguig and ask about school requirements, fees, schedules and slots.",
+  path: "/admissions",
+  image: "/svis/svis-student-community.jpg",
+});
 
 export default function Page() {
   return (

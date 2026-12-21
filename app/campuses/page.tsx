@@ -1,14 +1,14 @@
 import SchoolPhoto from "@/components/editorial/school-photo";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { campusAddress, extensionCampusAddress, extensionCampusGrades, extensionCampusMap } from "@/lib/content/editorial";
 
-export const metadata: Metadata = {
-  title: "Campuses",
-  description: "Visit our Main and Extension campuses in Taguig.",
-  alternates: { canonical: "/campuses" },
-  openGraph: { type: "website", title: "Campuses", description: "Visit our Main and Extension campuses in Taguig.", url: "/campuses", siteName: "Spring of Virtue Integrated School", images: ["/svis/culture.webp"] },
-};
+export const metadata = pageMetadata({
+  title: "Main & Extension Campuses in Pinagsama, Taguig | SVIS",
+  description: "Find the SVIS Main and Extension Campuses in Pinagsama Village, Taguig. Get directions and contact the school office to plan a visit.",
+  path: "/campuses",
+  image: "/svis/hero2.webp",
+});
 
 export default function Page() {
   return (

@@ -73,8 +73,8 @@ to publish posts, manage comments, access messages, or administer other Pages.
 
 ### Behavior and limits
 
-- The sync inspects up to 50 recent official Page posts. Only clear admissions, scholarship deadline, class suspension, and office schedule notices qualify automatically. Unclear posts and obvious personal-detail signals are excluded.
-- Only category, Page/post ID, and timestamp are stored in the new snapshot. Public pages use fixed labels and link to the original post. Captions and media are not copied. No old unfiltered snapshot is read.
+- The sync inspects up to 50 recent official Page posts. Only clear admissions, scholarship deadline, class schedule (including suspension and resumption), and office schedule notices qualify automatically. Unclear posts and obvious personal-detail signals are excluded. Exact school contact details already published on the website are exempted from the contact-detail screen; other contacts remain excluded. Class notices appear under a neutral “Class schedule update” label, with the official Facebook post providing the actual status.
+- Only category, Page/post ID, and timestamp are stored in the new snapshot. Public pages use fixed labels and link to the original post. Captions and media are not copied. No old unfiltered snapshot is read. The v3 snapshot key also rejects v2 classifications; after deploying this change, the curated archive remains visible until the next authenticated reconciliation or webhook refresh.
 - Public class and office notices expire after two days; admissions and scholarship notices after fourteen days.
 - Updates and removals are reflected when the next full snapshot succeeds;
   previously curated local stories are preserved.

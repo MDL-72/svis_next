@@ -1,15 +1,15 @@
 import SchoolPhoto from "@/components/editorial/school-photo";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { getPublishedStories } from "@/lib/facebook/sync";
 import NewsArchive from "@/components/editorial/news-archive";
 
-export const metadata: Metadata = {
-  title: "News & Events",
-  description: "School updates, achievements and events from SVIS.",
-  alternates: { canonical: "/news-and-events" },
-  openGraph: { type: "website", title: "News & Events", description: "School updates, achievements and events from SVIS.", url: "/news-and-events", siteName: "Spring of Virtue Integrated School", images: ["/svis/culture.webp"] },
-};
+export const metadata = pageMetadata({
+  title: "School News & Events | Spring of Virtue Taguig",
+  description: "Read school announcements, achievements, events and student activities from the Spring of Virtue Integrated School community in Taguig.",
+  path: "/news-and-events",
+  image: "/svis/culture.webp",
+});
 
 export default async function Page() {
   const stories = await getPublishedStories();

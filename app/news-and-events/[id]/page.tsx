@@ -1,5 +1,6 @@
 import SchoolPhoto from "@/components/editorial/school-photo";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { stories } from "@/lib/content/editorial";
@@ -14,12 +15,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const story = (await getPublishedStories()).find((item) => item.id === id);
   if (!story) return {};
-  return {
-    title: story.title,
+  return pageMetadata({
+    title: `${story.title} | SVIS`,
     description: story.summary,
-    alternates: { canonical: `/news-and-events/${id}` },
-    openGraph: { type: "article", title: story.title, description: story.summary, url: `/news-and-events/${id}`, siteName: "Spring of Virtue Integrated School", images: [story.img ? `/svis/${story.img}` : "/svis/culture.webp"] },
-  };
+    path: `/news-and-events/${id}`,
+    image: story.img ? `/svis/${story.img}` : undefined,
+    article: true,
+  });
 }
 
 export default async function StoryPage({ params }: Props) {
