@@ -1,13 +1,13 @@
 import SchoolPhoto from "@/components/editorial/school-photo";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Academic Programs",
-  description: "Explore Kindergarten, Elementary, Junior High and Senior High.",
-  alternates: { canonical: "/academics" },
-  openGraph: { type: "website", title: "Academic Programs", description: "Explore Kindergarten, Elementary, Junior High and Senior High.", url: "/academics", siteName: "Spring of Virtue Integrated School", images: ["/svis/culture.webp"] },
-};
+export const metadata = pageMetadata({
+  title: "Kindergarten to Senior High School in Taguig | SVIS",
+  description: "Explore Kindergarten, Elementary, Junior High School and Senior High School at Spring of Virtue Integrated School in Taguig. Compare programs and inquire.",
+  path: "/academics",
+  image: "/svis/commencement.webp",
+});
 
 export default function Page() {
   return (
@@ -67,7 +67,7 @@ export default function Page() {
               <figure>
                 <SchoolPhoto
                   src={"/svis/svis-kindergarten-2026.webp"}
-                  alt={"SVIS school activity"}
+                  alt={"SVIS Kindergarten program"}
                   loading={"lazy"}
                   decoding={"async"}
                 />
@@ -97,7 +97,7 @@ export default function Page() {
               <figure>
                 <SchoolPhoto
                   src={"/svis/svis-elementary-2026.webp"}
-                  alt={"SVIS school activity"}
+                  alt={"SVIS Elementary program"}
                   loading={"lazy"}
                   decoding={"async"}
                 />
@@ -127,7 +127,7 @@ export default function Page() {
               <figure>
                 <SchoolPhoto
                   src={"/svis/svis-junior-high-2026.webp"}
-                  alt={"SVIS school activity"}
+                  alt={"SVIS Junior High School program"}
                   loading={"lazy"}
                   decoding={"async"}
                 />
@@ -157,7 +157,7 @@ export default function Page() {
               <figure>
                 <SchoolPhoto
                   src={"/svis/svis-senior-high-2026.webp"}
-                  alt={"SVIS school activity"}
+                  alt={"SVIS Senior High School program"}
                   loading={"lazy"}
                   decoding={"async"}
                 />

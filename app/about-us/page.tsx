@@ -1,13 +1,13 @@
 import SchoolPhoto from "@/components/editorial/school-photo";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "About SVIS",
-  description: "Discover our history, mission, vision, faculty and facilities.",
-  alternates: { canonical: "/about-us" },
-  openGraph: { type: "website", title: "About SVIS", description: "Discover our history, mission, vision, faculty and facilities.", url: "/about-us", siteName: "Spring of Virtue Integrated School", images: ["/svis/culture.webp"] },
-};
+export const metadata = pageMetadata({
+  title: "About Spring of Virtue Integrated School | Taguig",
+  description: "Learn about SVIS, founded in 2008 in Pinagsama, Taguig. Discover our God-centered education, school history, mission, vision and facilities.",
+  path: "/about-us",
+  image: "/svis/team.webp",
+});
 
 export default function Page() {
   return (

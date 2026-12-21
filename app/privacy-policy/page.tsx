@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { campusAddress, contactEmail, facebookUrl } from "@/lib/content/editorial";
 
-export const metadata: Metadata = {
-  title: "Website Privacy Policy",
+export const metadata = pageMetadata({
+  title: "Website Privacy Policy | SVIS",
   description: "How Spring of Virtue Integrated School handles information on its website and through its Facebook Page integration.",
-  alternates: { canonical: "/privacy-policy" },
-};
+  path: "/privacy-policy",
+  image: "/svis/culture.webp",
+});
 
 export default function PrivacyPolicy() {
   return (

@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { campusAddress, extensionCampusAddress, extensionCampusGrades, extensionCampusMap } from "@/lib/content/editorial";
 import { ContactInquiry } from "@/components/editorial/inquiry";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description: "Get in touch with the SVIS school office.",
-  alternates: { canonical: "/contact-us" },
-  openGraph: { type: "website", title: "Contact Us", description: "Get in touch with the SVIS school office.", url: "/contact-us", siteName: "Spring of Virtue Integrated School", images: ["/svis/culture.webp"] },
-};
+export const metadata = pageMetadata({
+  title: "Contact Spring of Virtue Integrated School | Taguig",
+  description: "Contact SVIS in Pinagsama, Taguig for admission inquiries, campus visits and school transactions. Find addresses, telephone, email and Messenger.",
+  path: "/contact-us",
+  image: "/svis/hero2.webp",
+});
 
 export default function Page() {
   return (

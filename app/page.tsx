@@ -1,20 +1,23 @@
 import SchoolPhoto from "@/components/editorial/school-photo";
-import type { Metadata } from "next";
+import { pageMetadata, websiteJsonLd } from "@/lib/seo";
 import Link from "next/link";
 import { campusAddress, extensionCampusAddress, extensionCampusGrades, extensionCampusMap } from "@/lib/content/editorial";
 import HomeNews from "@/components/editorial/home-news";
 
-export const metadata: Metadata = {
-  title: "Home",
-  description:
-    "God-centered education from Kindergarten to Grade 12 in Taguig City.",
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", title: "Home", description: "God-centered education from Kindergarten to Grade 12 in Taguig City.", url: "/", siteName: "Spring of Virtue Integrated School", images: ["/svis/culture.webp"] },
-};
+export const metadata = pageMetadata({
+  title: "Spring of Virtue Integrated School | Private School in Taguig",
+  description: "SVIS is a God-centered private school in Pinagsama, Taguig, offering Kindergarten to Grade 12. Explore academic programs, admissions and scholarships.",
+  path: "/",
+  image: "/svis/culture.webp",
+});
 
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c") }}
+      />
       <section className={"b-hero"}>
         <div className={"shell b-hero-grid"}>
           <div className={"b-hero-type"}>
