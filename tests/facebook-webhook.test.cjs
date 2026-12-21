@@ -27,12 +27,13 @@ test("uses a complete Vercel Marketplace credential pair and never mixes stores"
   assert.equal(redisCredentials({}), null);
 });
 
-const { filterSnapshotPosts, SNAPSHOT_TTL_SECONDS } = require("../lib/facebook/snapshot-policy.ts");
+const { filterSnapshotPosts, SNAPSHOT_TTL_SECONDS, SNAPSHOT_KEY } = require("../lib/facebook/snapshot-policy.ts");
 test("suppressed records are not retained in snapshots, and stale snapshots have a bounded TTL", () => {
   const posts = [{ id: "fb-1_2", detail: "allowed" }, { id: "fb-1_3", detail: "excluded" }];
   assert.deepEqual(filterSnapshotPosts(posts, ["fb-1_3"]), [posts[0]]);
   assert.deepEqual(filterSnapshotPosts(posts, []), posts);
   assert.equal(SNAPSHOT_TTL_SECONDS, 604800);
+  assert.equal(SNAPSHOT_KEY, "svis:facebook:announcements:v3");
 });
 
 const { selectAnnouncement, readAnnouncement, announcementToStory } = require("../lib/facebook/snapshot-policy.ts");
@@ -67,6 +68,54 @@ test("public reads reject old snapshots, other Pages and stale operational notic
   const story = announcementToStory({...base, detail: "not copied", href: "https://unrelated.invalid"});
   assert.equal(story.href, "https://www.facebook.com/123/posts/45");
   assert.equal(story.img, null);
-  assert.equal(story.title, "Class suspension notice");
+  assert.equal(story.title, "Class schedule update");
   assert.doesNotMatch(JSON.stringify(story), /not copied|unrelated/);
+});
+
+test("class suspension and resumption notices use a neutral schedule label", () => {
+  const captions = [
+    "Class suspension due to heavy rain",
+    "Class suspension lifted tomorrow. Classes resume as normal.",
+    "Resumption of classes on Monday",
+    "Regular classes will resume tomorrow.",
+    "WALANG PASOK",
+  ];
+  for (const caption of captions) {
+    const kind = selectAnnouncement(caption);
+    assert.equal(kind, "classes", caption);
+    const story = announcementToStory({ id: "fb-123_45", timestamp: "2026-12-20T00:00:00Z", kind });
+    assert.equal(story.title, "Class schedule update");
+    assert.doesNotMatch(JSON.stringify(story), /suspension notice/i);
+  }
+  for (const caption of [
+    "No classes will be suspended tomorrow.",
+    "No classes are suspended today",
+    "No classes?",
+    "Class suspension cancelled?",
+    "There are no class suspensions today",
+  ]) assert.equal(selectAnnouncement(caption), null, caption);
+});
+
+test("accepts school-year registration headings and published school contacts only", () => {
+  for (const caption of [
+    "EARLY REGISTRATION FOR SY 2027–2028 IS NOW OPEN!",
+    "Early registration for School Year 2027-2028 now open",
+    "PRE-REGISTRATION IS OPEN",
+    "Enrollment is now open!\nFor inquiries call 0917 838 9940",
+    "Enrollment announcement\nContact +63 917 838 9940 or (02) 8896 1384",
+    "ADMISSIONS UPDATE\nEmail springofvirtue08@yahoo.com",
+  ]) assert.equal(selectAnnouncement(caption), "admissions", caption);
+  for (const caption of [
+    "Early registration",
+    "Registration is open for our school fair",
+    "Enrollment is now open!\nCall 0917 123 4567",
+    "Enrollment is now open!\nContact 0917 838 9940 or 0917 123 4567",
+    "Enrollment is now open!\nEmail student@example.invalid",
+    "Enrollment is now open!\nEmail not-springofvirtue08@yahoo.com",
+    "Enrollment is now open!\nCall 0917 838 99401",
+    "Enrollment is now open!\nCall 0917.123.4567",
+    "Enrollment is now open!\nCall (02) 1234 5678",
+    "Admissions Update\nContact Ms. Example at 0917 838 9940",
+    "Admissions update\nList of students: Example Person",
+  ]) assert.equal(selectAnnouncement(caption), null, caption);
 });

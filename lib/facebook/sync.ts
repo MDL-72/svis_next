@@ -4,9 +4,8 @@ import type { Story } from "@/lib/content/editorial";
 import type { Announcement } from "@/lib/facebook/snapshot-policy";
 import { stories } from "@/lib/content/editorial";
 import { redisCredentials } from "@/lib/facebook/storage-config";
-import { announcementToStory, filterSnapshotPosts, readAnnouncement, selectAnnouncement, SNAPSHOT_TTL_SECONDS } from "@/lib/facebook/snapshot-policy";
+import { announcementToStory, filterSnapshotPosts, readAnnouncement, selectAnnouncement, SNAPSHOT_KEY, SNAPSHOT_TTL_SECONDS } from "@/lib/facebook/snapshot-policy";
 
-const SNAPSHOT_KEY = "svis:facebook:announcements:v2";
 const HIDDEN_KEY = "svis:facebook:hidden:v1";
 const MAX_POSTS = 50;
 type Snapshot = { syncedAt: string; posts: Announcement[] };
