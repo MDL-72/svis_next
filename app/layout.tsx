@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_URL, SCHOOL_NAME, DEFAULT_IMAGE } from "@/lib/seo";
 import SiteLayout from "@/components/layout/site-layout";
+import { adsenseOwnershipMetadata } from "@/lib/adsense";
 import "./globals.css";
 import "./editorial.css";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   description:
     "God-centered private school in Pinagsama, Taguig City, offering Kindergarten to Grade 12.",
   icons: { icon: "/svis/logo.png" },
+  ...adsenseOwnershipMetadata(process.env.VERCEL_ENV),
   ...(process.env.VERCEL_ENV === "preview"
     ? { robots: { index: false, follow: false } }
     : {}),

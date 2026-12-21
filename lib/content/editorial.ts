@@ -8,7 +8,15 @@ export type Story = {
   href: string;
   img: string | null;
   detail: string;
+  // Source-only updates already appear as summaries on the archive.
+  sourceOnly?: boolean;
 };
+
+export function storyDestination(story: Story) {
+  return story.sourceOnly
+    ? { href: story.href, external: true }
+    : { href: `/news-and-events/${story.id}`, external: false };
+}
 
 export const stories: Story[] = [
   {

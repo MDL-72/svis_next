@@ -145,6 +145,30 @@ export default function Page() {
           </div>
         </div>
       </section>
+      <section className="section">
+        <div className="shell editorial-split">
+          <div>
+            <h2>Comparing financial assistance.</h2>
+            <p>Start with the learner&apos;s grade level, then confirm the current program rules with the school.</p>
+          </div>
+          <div className="long-copy">
+            <h3>Junior High School: ESC</h3>
+            <p>Families considering Grade 7 should ask whether Educational Service Contracting slots are available and how to apply. If the learner is already receiving ESC assistance at another school, ask the registrar what documentation is needed when transferring and whether the assistance can continue. Do not treat enrollment as confirmation that a grant has been awarded.</p>
+            <h3>Senior High School: Voucher Program</h3>
+            <p>For Grade 11 or Grade 12, ask whether the learner qualifies for the Senior High School Voucher Program, which documents are needed and the value applicable to the learner. Confirm the school&apos;s current strand offerings before making an enrollment decision. Request a calculation showing the tuition and fees separately from any confirmed voucher assistance.</p>
+            <h3>TLC Scholarship</h3>
+            <p>Unlike ESC and the SHS Voucher Program, TLC is a separate scholarship opportunity offered through a partnership. Ask SVIS whether applications are currently open, what benefits apply for the school year, which applicants qualify and whether assistance can be combined with other programs.</p>
+            <h3>Questions to ask before applying</h3>
+            <ul className="check-list">
+              <li>Which program applies to the intended grade and school year?</li>
+              <li>What are the confirmed eligibility requirements, available slots and deadlines?</li>
+              <li>Which expenses are covered, and what remains payable by the family?</li>
+              <li>Which records are needed, and where should they be submitted securely?</li>
+            </ul>
+            <p>Program rules and amounts may change. The school office can help confirm the current details before you submit documents or commit to fees.</p>
+          </div>
+        </div>
+      </section>
       <section className={"section soft"}>
         <div className={"shell editorial-split"}>
           <div>

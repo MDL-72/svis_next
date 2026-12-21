@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/news-and-events",
     "/privacy-policy",
     "/data-deletion",
-    ...stories.map(({ id }) => `/news-and-events/${id}`),
+    ...stories.filter(story => !story.sourceOnly).map(({ id }) => `/news-and-events/${id}`),
   ];
   return routes.map((route) => ({
     url: `https://www.springofvirtue.com${route}`,

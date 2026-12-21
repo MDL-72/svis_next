@@ -2,19 +2,19 @@ import SchoolPhoto from "@/components/editorial/school-photo";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { stories } from "@/lib/content/editorial";
 import { getPublishedStories } from "@/lib/facebook/sync";
 import NewsCard from "@/components/editorial/news-card";
 
 type Props = { params: Promise<{ id: string }> };
 export function generateStaticParams() {
-  return stories.map(({ id }) => ({ id }));
+  return stories.filter(story => !story.sourceOnly).map(({ id }) => ({ id }));
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const story = (await getPublishedStories()).find((item) => item.id === id);
-  if (!story) return {};
+  if (!story || story.sourceOnly) return {};
   return pageMetadata({
     title: `${story.title} | SVIS`,
     description: story.summary,
@@ -29,6 +29,9 @@ export default async function StoryPage({ params }: Props) {
   const stories = await getPublishedStories();
   const story = stories.find((item) => item.id === id);
   if (!story) notFound();
+  // Older links to short automated notices resolve to the archive's summary
+  // and official post link instead of serving a nearly empty article.
+  if (story.sourceOnly) redirect(`/news-and-events#story-${story.id}`);
   return (
     <>
       <section className="article-head">
