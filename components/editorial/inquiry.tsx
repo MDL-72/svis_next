@@ -24,20 +24,22 @@ function InquiryForm({ kind }: { kind: Kind }) {
     const values = new FormData(event.currentTarget);
     const message = buildInquiryMessage(kind, values);
     setDraft(message);
+    // Copy before opening Messenger: browsers refuse clipboard access once this tab loses focus.
     try {
       await navigator.clipboard.writeText(message);
-      setStatus("Message copied. Open Messenger, paste it into the chat, then send.");
     } catch {
-      setStatus("Your message is ready below. Select and copy it, then open Messenger to send it.");
+      setStatus("We couldn’t copy your message automatically. Select and copy it below, then open Messenger.");
+      return;
     }
+    const chat = window.open(messengerUrl, "_blank");
+    if (chat) chat.opener = null;
+    setStatus(chat
+      ? "Message copied. In Messenger, paste it into the chat and press send."
+      : "Message copied. Open Messenger below, paste it into the chat and press send.");
   }
 
   return (
     <>
-      <a className="button messenger-primary" href={messengerUrl} target="_blank" rel="noopener noreferrer">
-        Message SVIS on Messenger
-      </a>
-      <p className="messenger-hint">Opens the official school chat. You can also prepare a message below. Read our <Link className="text-link" href="/privacy-policy">website privacy policy</Link>.</p>
       <form onSubmit={prepare} onChange={() => { setDraft(""); setStatus(""); }}>
         {admissions ? (
           <>
@@ -67,7 +69,8 @@ function InquiryForm({ kind }: { kind: Kind }) {
           {admissions ? "Questions (optional)" : "Your question (optional)"}
           <textarea name="message" rows={3} maxLength={2000} placeholder="Type your question" />
         </label>
-        <button className="button secondary" type="submit">Copy inquiry message</button>
+        <button className="button" type="submit">Copy and open Messenger</button>
+        <p className="messenger-steps">We copy your message and open the official SVIS chat. Paste it there and press send.</p>
         <div aria-live="polite" aria-atomic="true" className={status ? "inquiry-result" : ""}>
           {status && <p>{status}</p>}
         </div>
@@ -81,7 +84,7 @@ function InquiryForm({ kind }: { kind: Kind }) {
           </div>
         )}
       </form>
-      <p className="messenger-hint">Can’t open Messenger? <a className="text-link" href={facebookUrl} target="_blank" rel="noopener noreferrer">Visit the Facebook page</a> or use the school’s published phone and email contacts.</p>
+      <p className="messenger-hint">Prefer to type it yourself? <a className="text-link" href={messengerUrl} target="_blank" rel="noopener noreferrer">Open the chat</a>. No Messenger? <a className="text-link" href={facebookUrl} target="_blank" rel="noopener noreferrer">Visit the Facebook page</a>, or call or email the school. Read our <Link className="text-link" href="/privacy-policy">privacy policy</Link>.</p>
     </>
   );
 }

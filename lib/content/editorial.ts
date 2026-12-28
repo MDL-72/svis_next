@@ -28,6 +28,7 @@ export const stories: Story[] = [
     href: "https://www.facebook.com/photo/?fbid=1712568130654076",
     img: null,
     id: "1",
+    sourceOnly: true,
     category: "Community",
     detail:
       "The December recognition is part of the school’s regular monthly birthday greetings. This month, SVIS celebrates Cher Riza and Melody.",
@@ -67,6 +68,7 @@ export const stories: Story[] = [
     href: "https://www.facebook.com/media/set/?set=a.1637096298201260&type=3",
     img: null,
     id: "4",
+    sourceOnly: true,
     category: "Student life",
     detail:
       "The October album documents students participating in an educational experience outside their regular classroom environment.",
@@ -93,6 +95,7 @@ export const stories: Story[] = [
     href: "https://www.facebook.com/media/set/?set=a.1461213435789548&type=3",
     img: "gala.webp",
     id: "6",
+    sourceOnly: true,
     category: "Events",
     detail:
       "The school shared its Gala Night photos in March 2026, documenting a celebration within the SVIS community.",

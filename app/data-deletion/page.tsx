@@ -26,7 +26,7 @@ export default function DataDeletion() {
         <article className="shell privacy-content">
           <section>
             <h2>How to make a request</h2>
-            <p>Email the SVIS school office at <a href={`mailto:${contactEmail}?subject=Website%20privacy%20and%20data%20deletion%20request`}>{contactEmail}</a>, using the subject “Website privacy and data deletion request.” You may also contact the school at <a href="tel:+63288961384">(02) 8896 1384</a> or visit the Main Campus at {campusAddress}.</p>
+            <p>Email the SVIS school office at <a href={`mailto:${contactEmail}?subject=Website%20privacy%20and%20data%20deletion%20request`}>{contactEmail}</a>, using the subject “Website privacy and data deletion request.” You may also contact the school at <a href="tel:+639178389940">0917 838 9940</a> or visit the Main Campus at {campusAddress}.</p>
             <p>Include only the details necessary to identify the information:</p>
             <ul>
               <li>Whether you are requesting removal, deletion, or a correction.</li>
