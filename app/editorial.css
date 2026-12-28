@@ -167,7 +167,7 @@ html {
 .svis-editorial .brand small {
   display: block;
   text-transform: uppercase;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.075em;
   margin-top: 4px;
 }
@@ -345,7 +345,7 @@ html {
 }
 .svis-editorial .foot-inner a:not(.brand) {
   display: block;
-  margin: 6px 0;
+  padding: 6px 0;
   font-size: 0.9rem;
 }
 .svis-editorial .foot-inner p {
@@ -376,7 +376,7 @@ html {
     700 1.25rem/1.15 Manrope,
     Arial,
     sans-serif;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
 }
 .svis-editorial.b .brand small {
   letter-spacing: 0.03em;
@@ -391,12 +391,12 @@ html {
     700 clamp(2.65rem, 5.2vw, 5rem)/1.02 Manrope,
     Arial,
     sans-serif;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.04em;
 }
 .svis-editorial.b h2 em {
   font-family: Fraunces, Georgia, serif;
   font-style: italic;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
 }
 .svis-editorial .b-hero {
   overflow: hidden;
@@ -417,7 +417,7 @@ html {
     700 clamp(4.3rem, 8vw, 7.5rem)/0.88 Manrope,
     Arial,
     sans-serif;
-  letter-spacing: -0.09em;
+  letter-spacing: -0.05em;
   position: relative;
   z-index: 3;
 }
@@ -426,7 +426,7 @@ html {
   color: #9c7721;
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.045em;
 }
 .svis-editorial .b-hero-type .kicker {
   font-size: 0.78rem;
@@ -553,54 +553,29 @@ html {
   gap: 18px;
 }
 .svis-editorial .b-program {
-  min-height: 300px;
-  position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  background: #102348;
+  background: #f2f4f6;
 }
 .svis-editorial .b-program img {
-  height: 100%;
-  position: absolute;
-  inset: 0;
+  height: 270px;
   object-position: 50% 65%;
-  transition: transform 0.3s;
-}
-.svis-editorial .b-program:hover img {
-  transform: scale(1.025);
-}
-.svis-editorial .b-program:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 32%, #08152dce 100%);
-  pointer-events: none;
 }
 .svis-editorial .b-program-text {
-  position: absolute;
-  z-index: 1;
-  inset: auto 22px 20px;
-  color: #fff;
+  padding: 20px 22px 22px;
 }
 .svis-editorial .b-program-text h3 {
   font:
-    700 clamp(1.6rem, 3vw, 2.6rem)/1 Manrope,
+    700 clamp(1.5rem, 2.4vw, 2.1rem)/1.1 Manrope,
     Arial,
     sans-serif;
-  letter-spacing: -0.05em;
-  margin: 6px 0 13px;
+  letter-spacing: -0.03em;
+  margin: 4px 0 12px;
 }
 .svis-editorial .b-program-text span {
   font-size: 0.9rem;
-}
-.svis-editorial .b-program-text .text-button {
-  border-color: var(--gold);
-  color: white;
-}
-.svis-editorial .b-program-text .text-button:hover {
-  color: var(--gold);
-}
-.svis-editorial .b-program.tile-2 {
-  min-height: 260px;
+  color: #536177;
 }
 .svis-editorial .b-program.tile-0 img {
   object-position: 50% 79%;
@@ -670,7 +645,7 @@ html {
     700 clamp(4rem, 15vw, 12rem)/0.75 Manrope,
     Arial,
     sans-serif;
-  letter-spacing: -0.13em;
+  letter-spacing: -0.07em;
 }
 .svis-editorial .b-about-visual span {
   font-size: 1.4rem;
@@ -778,7 +753,7 @@ html {
     font-size: 1.25rem;
   }
   .svis-editorial .brand small {
-    font-size: 0.6rem;
+    font-size: 0.75rem;
   }
   .svis-editorial .mobile-nav {
     display: block;
@@ -895,15 +870,17 @@ html {
     padding-block: 18px;
   }
   .svis-editorial .b-program-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
-  .svis-editorial .b-program,
-  .svis-editorial .b-program.tile-2 {
-    min-height: 235px;
+  .svis-editorial .b-program img {
+    height: 125px;
   }
   .svis-editorial .b-program-text {
-    inset: auto 17px 17px;
+    padding: 13px 13px 16px;
+  }
+  .svis-editorial .b-program-text h3 {
+    font-size: 1.2rem;
   }
   .svis-editorial .b-story {
     padding: 45px 0;
@@ -959,7 +936,7 @@ html {
 }
 .svis-editorial .update-list article {
   display: grid;
-  grid-template-columns: minmax(155px, 0.6fr) 2fr auto;
+  grid-template-columns: minmax(155px, 0.6fr) 2fr 130px;
   gap: 25px;
   align-items: center;
   padding: 22px 0;
@@ -994,7 +971,7 @@ html {
 }
 .svis-editorial.b .school-updates .section-heading h2 {
   font-family: Manrope, Arial, sans-serif;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.04em;
 }
 .svis-editorial.b .update-list {
   border-top: 2px solid var(--navy);
@@ -1018,7 +995,7 @@ html {
     font-size: 0.77rem;
   }
   .svis-editorial .brand small {
-    font-size: 0.59rem;
+    font-size: 0.75rem;
   }
   .svis-editorial .school-nav {
     gap: 11px;
@@ -1087,7 +1064,7 @@ html {
 }
 .svis-editorial .home-quick h2 {
   font-size: 1.65rem;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
 }
 .svis-editorial .home-quick .shell > div {
   display: grid;
@@ -1148,7 +1125,7 @@ html {
     700 clamp(3rem, 6.4vw, 6.1rem)/0.99 Manrope,
     Arial,
     sans-serif;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.045em;
   margin: 0 0 22px;
 }
 .svis-editorial .subhero-grid h1 em {
@@ -1156,7 +1133,7 @@ html {
   font-weight: 400;
   font-style: italic;
   color: #927020;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
 }
 .svis-editorial .subhero-desc {
   font-size: 1.14rem;
@@ -1314,7 +1291,8 @@ html {
   color: #47556b;
 }
 .svis-editorial .check-list {
-  padding-left: 1.15em;
+  list-style: disc;
+  padding-left: 1.25em;
   line-height: 1.75;
   margin: 16px 0 23px;
 }
@@ -1377,7 +1355,7 @@ html {
     700 clamp(1.65rem, 3vw, 2.3rem)/1.1 Manrope,
     Arial,
     sans-serif;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   margin-bottom: 12px;
 }
 .svis-editorial .inquiry-panel > p:not(.kicker) {
@@ -1412,11 +1390,6 @@ html {
 }
 .svis-editorial .inquiry-panel form .button {
   width: 100%;
-}
-.svis-editorial .inquiry-panel form .secondary {
-  background: var(--gold);
-  color: var(--navy);
-  margin-top: 9px;
 }
 .svis-editorial .inquiry-panel form [aria-live]:empty {
   position: absolute;
@@ -1479,14 +1452,14 @@ html {
     Arial,
     sans-serif;
   text-align: center;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.045em;
 }
 .svis-editorial .award-list h3 {
   font:
     700 1.75rem/1.15 Manrope,
     Arial,
     sans-serif;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   margin-bottom: 10px;
 }
 .svis-editorial .award-list .kicker {
@@ -1569,7 +1542,7 @@ html {
     700 1.48rem/1.17 Manrope,
     Arial,
     sans-serif;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
   margin-bottom: 12px;
 }
 .svis-editorial .news-card p:not(.news-meta) {
@@ -1719,7 +1692,7 @@ html {
     gap: 35px;
   }
 }
-@media (max-width: 925px) {
+@media (max-width: 960px) {
   .svis-editorial.b .full-header .mobile-nav {
     display: block;
     background: white;
@@ -1924,15 +1897,6 @@ html {
   font-size: 0.9rem;
   line-height: 1.55;
 }
-.svis-editorial .inquiry-panel form .secondary {
-  background: transparent;
-  border: 1px solid var(--navy);
-  color: var(--navy);
-  margin: 0;
-}
-.svis-editorial .inquiry-panel form .secondary:hover {
-  background: var(--gold);
-}
 .svis-editorial .inquiry-result {
   padding: 14px;
   border-left: 4px solid #35764b;
@@ -2000,4 +1964,109 @@ html {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Parent guides */
+.svis-editorial .article-head .guide-title {
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+}
+.svis-editorial .guide-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+.svis-editorial .guide-grid .news-card h2.guide-card-title {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.svis-editorial .guide-text > section {
+  margin-bottom: 40px;
+}
+.svis-editorial .guide-text h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  margin-bottom: 14px;
+}
+.svis-editorial .guide-text .check-list {
+  margin-bottom: 18px;
+}
+.svis-editorial .guide-table {
+  overflow-x: auto;
+  margin-bottom: 18px;
+}
+.svis-editorial .guide-table table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.svis-editorial .guide-table th,
+.svis-editorial .guide-table td {
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid #d9dee6;
+  vertical-align: top;
+}
+.svis-editorial .guide-sources {
+  list-style: disc;
+  padding-left: 1.25em;
+  margin-bottom: 18px;
+}
+.svis-editorial .guide-sources li {
+  margin-bottom: 8px;
+}
+.svis-editorial .guide-sources a {
+  text-decoration: underline;
+}
+.svis-editorial .guide-text {
+  min-width: 0;
+}
+
+/* Usability: inquiry steps, touch targets, shorter phone homepage */
+.svis-editorial h1,
+.svis-editorial h2 {
+  text-wrap: balance;
+}
+.svis-editorial .inquiry-panel .messenger-steps {
+  font-size: 0.9rem;
+  color: #536177;
+}
+.svis-editorial .editorial-split .faq-list + .text-link {
+  display: inline-block;
+  margin-top: 24px;
+}
+@media (max-width: 810px) {
+  .svis-editorial .foot-inner a:not(.brand) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
+  .svis-editorial .foot-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+  .svis-editorial .foot-links h3 {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+  .svis-editorial .footer-privacy a,
+  .svis-editorial .contact-list a:not(.text-link) {
+    padding: 11px 0;
+  }
+  .svis-editorial .b-band .shell {
+    gap: 0;
+    padding-block: 8px;
+  }
+  .svis-editorial .b-band a {
+    padding-block: 11px;
+  }
+  .svis-editorial .b-band a:before {
+    top: calc(50% - 3.5px);
+  }
+  .svis-editorial .b-story-side figure {
+    display: none;
+  }
+  .svis-editorial .b-about-visual {
+    font-size: 4.6rem;
+  }
 }

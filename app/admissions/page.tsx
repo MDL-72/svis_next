@@ -108,14 +108,25 @@ export default function Page() {
             <p>A checklist for parents and guardians considering SVIS for School Year 2027–2028.</p>
           </div>
           <div className="long-copy">
-            <h3>Choose a grade level and campus</h3>
-            <p>SVIS offers Kindergarten through Grade 12. The Extension Campus serves Elementary through High School, while official transactions are handled at the Main Campus. Before planning a visit, ask the registrar which campus can accommodate the intended grade, and compare travel time and class schedule with your family&apos;s routine.</p>
-            <h3>Ask for the full enrollment checklist</h3>
-            <p>Explain whether the learner is entering school for the first time, continuing at SVIS or transferring from another school. Ask for the applicable enrollment dates, document list, fees, payment schedule, and any orientation or assessment requirements. Confirm which records need originals and which may be copies before making a trip to the office.</p>
-            <h3>Plan your school expenses</h3>
-            <p>Ask the school for a breakdown of tuition, other fees, books, uniforms and other expected expenses. If you are considering ESC, the Senior High School Voucher Program or TLC scholarship support, ask about eligibility, deadlines and how assistance affects your remaining balance. Do not assume an assistance amount until the school confirms it.</p>
-            <h3>Keep the inquiry secure</h3>
-            <p>Use the school&apos;s published contact channels for initial inquiries. Give only the grade level, school year and the questions you need answered. Do not send a child&apos;s identification documents, grades, medical records or other confidential details through a public comment or unverified account.</p>
+            <div className="faq-list">
+              <details open>
+                <summary>Choose a grade level and campus<span aria-hidden="true">+</span></summary>
+                <p>SVIS offers Kindergarten through Grade 12. The Extension Campus serves Elementary through High School, while official transactions are handled at the Main Campus. Before planning a visit, ask the registrar which campus can accommodate the intended grade, and compare travel time and class schedule with your family&apos;s routine.</p>
+              </details>
+              <details>
+                <summary>Ask for the full enrollment checklist<span aria-hidden="true">+</span></summary>
+                <p>Explain whether the learner is entering school for the first time, continuing at SVIS or transferring from another school. Ask for the applicable enrollment dates, document list, fees, payment schedule, and any orientation or assessment requirements. Confirm which records need originals and which may be copies before making a trip to the office.</p>
+                <p><Link className="text-link" href="/guides/school-enrollment-documents-checklist">See the enrollment documents guide</Link></p>
+              </details>
+              <details>
+                <summary>Plan your school expenses<span aria-hidden="true">+</span></summary>
+                <p>Ask the school for a breakdown of tuition, other fees, books, uniforms and other expected expenses. If you are considering ESC, the Senior High School Voucher Program or TLC scholarship support, ask about eligibility, deadlines and how assistance affects your remaining balance. Do not assume an assistance amount until the school confirms it.</p>
+              </details>
+              <details>
+                <summary>Keep the inquiry secure<span aria-hidden="true">+</span></summary>
+                <p>Use the school&apos;s published contact channels for initial inquiries. Give only the grade level, school year and the questions you need answered. Do not send a child&apos;s identification documents, grades, medical records or other confidential details through a public comment or unverified account.</p>
+              </details>
+            </div>
             <Link className="text-link" href="/campuses">Find the Main and Extension campuses</Link>
           </div>
         </div>

@@ -17,7 +17,7 @@ export default async function HomeNews() {
           </Link>
         </div>
         <div className="update-list">
-          {stories.slice(0, 4).map((story) => {
+          {stories.slice(0, 2).map((story) => {
             const { href, external } = storyDestination(story);
             const sourceProps = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
             return (

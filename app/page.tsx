@@ -94,7 +94,6 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <HomeNews />
       <section className={"section b-academics"} id={"academics"}>
         <div className={"shell"}>
           <div className={"b-section-title"}>
@@ -174,6 +173,86 @@ export default function Page() {
           </div>
         </div>
       </section>
+      <section className={"admit-end"} id={"admissions"}>
+        <div className={"shell"}>
+          <div>
+            <p className={"kicker"}>{"School Year 2027–2028"}</p>
+            <h2>{"Plan your child’s next school year."}</h2>
+            <p>
+              {
+                "Ask about requirements, campus availability and scholarship opportunities."
+              }
+            </p>
+          </div>
+          <Link className={"button"} href={"/admissions"}>
+            {"Inquire about admissions"}
+          </Link>
+        </div>
+      </section>
+      <section className={"b-aid section"} id={"scholarships"}>
+        <div className={"shell"}>
+          <div className={"b-section-title"}>
+            <h2>
+              {"Make learning"}
+              <br />
+              {"within reach."}
+            </h2>
+            <p>
+              {
+                "Ask our admissions team about available scholarships and assistance."
+              }
+            </p>
+            <Link className={"text-link"} href={"/scholarships"}>
+              {"View financial assistance"}
+            </Link>
+          </div>
+          <div className={"aid-list"}>
+            <article>
+              <h3>{"ESC"}</h3>
+              <p>
+                {
+                  "Educational Service Contracting for eligible Junior High School students."
+                }
+              </p>
+              <Link
+                className={"text-button"}
+                href={"/admissions?level=Scholarship%20inquiry"}
+              >
+                {"Ask about eligibility"}
+              </Link>
+            </article>
+            <article>
+              <h3>{"SHS Voucher"}</h3>
+              <p>
+                {
+                  "Government voucher assistance for eligible Senior High School students."
+                }
+              </p>
+              <Link
+                className={"text-button"}
+                href={"/admissions?level=Scholarship%20inquiry"}
+              >
+                {"Ask about eligibility"}
+              </Link>
+            </article>
+            <article>
+              <h3>{"TLC Scholarship"}</h3>
+              <p>
+                {
+                  "Inquire about available educational support and requirements."
+                }
+              </p>
+              <Link
+                className={"text-button"}
+                href={"/admissions?level=Scholarship%20inquiry"}
+              >
+                {"Ask about eligibility"}
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
+      <HomeNews />
       <section className={"b-story"} id={"school-life"}>
         <div className={"shell"}>
           <div className={"b-story-head"}>
@@ -251,69 +330,6 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className={"b-aid section"} id={"scholarships"}>
-        <div className={"shell"}>
-          <div className={"b-section-title"}>
-            <h2>
-              {"Make learning"}
-              <br />
-              {"within reach."}
-            </h2>
-            <p>
-              {
-                "Ask our admissions team about available scholarships and assistance."
-              }
-            </p>
-            <Link className={"text-link"} href={"/scholarships"}>
-              {"View financial assistance"}
-            </Link>
-          </div>
-          <div className={"aid-list"}>
-            <article>
-              <h3>{"ESC"}</h3>
-              <p>
-                {
-                  "Educational Service Contracting for eligible Junior High School students."
-                }
-              </p>
-              <Link
-                className={"text-button"}
-                href={"/admissions?level=Scholarship%20inquiry"}
-              >
-                {"Ask about eligibility"}
-              </Link>
-            </article>
-            <article>
-              <h3>{"SHS Voucher"}</h3>
-              <p>
-                {
-                  "Government voucher assistance for eligible Senior High School students."
-                }
-              </p>
-              <Link
-                className={"text-button"}
-                href={"/admissions?level=Scholarship%20inquiry"}
-              >
-                {"Ask about eligibility"}
-              </Link>
-            </article>
-            <article>
-              <h3>{"TLC Scholarship"}</h3>
-              <p>
-                {
-                  "Inquire about available educational support and requirements."
-                }
-              </p>
-              <Link
-                className={"text-button"}
-                href={"/admissions?level=Scholarship%20inquiry"}
-              >
-                {"Ask about eligibility"}
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
       <section className={"campus-section"} id={"campuses"}>
         <div className={"shell campus-inner"}>
           <figure>
@@ -361,22 +377,6 @@ export default function Page() {
               {"Explore both campuses"}
             </Link>
           </div>
-        </div>
-      </section>
-      <section className={"admit-end"} id={"admissions"}>
-        <div className={"shell"}>
-          <div>
-            <p className={"kicker"}>{"School Year 2027–2028"}</p>
-            <h2>{"Plan your child’s next school year."}</h2>
-            <p>
-              {
-                "Ask about requirements, campus availability and scholarship opportunities."
-              }
-            </p>
-          </div>
-          <Link className={"button"} href={"/admissions"}>
-            {"Inquire about admissions"}
-          </Link>
         </div>
       </section>
     </>

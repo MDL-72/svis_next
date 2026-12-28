@@ -72,7 +72,7 @@ export default function PrivacyPolicy() {
               Spring of Virtue Integrated School, Inc.<br />
               {campusAddress}<br />
               <a href={`mailto:${contactEmail}`}>{contactEmail}</a><br />
-              <a href="tel:+63288961384">(02) 8896 1384</a>
+              <a href="tel:+639178389940">0917 838 9940</a>
             </address>
           </section>
           <section>

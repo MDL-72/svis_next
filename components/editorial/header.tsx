@@ -9,6 +9,7 @@ const navigation = [
   ["/about-us", "About"],
   ["/academics", "Academics"],
   ["/scholarships", "Scholarships"],
+  ["/guides", "Guides"],
   ["/news-and-events", "News & Events"],
   ["/campuses", "Campuses"],
   ["/contact-us", "Contact"],

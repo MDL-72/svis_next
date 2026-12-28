@@ -42,7 +42,7 @@ const schoolJsonLd = {
     { "@type": "Place", name: "Main Campus", address: { "@type": "PostalAddress", streetAddress: "Blk 25 Lot 1 Phase 2 Pinagsama Village, Western Bicutan", addressLocality: "Taguig City", addressCountry: "PH" } },
     { "@type": "Place", name: "Extension Campus", address: { "@type": "PostalAddress", streetAddress: "Blk 33 Lot 14 Phase 2 Pinagsama Village", addressLocality: "Taguig City", addressCountry: "PH" } },
   ],
-  telephone: "+63-2-88961384",
+  telephone: "+63-917-838-9940",
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "admissions",

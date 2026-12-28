@@ -152,6 +152,7 @@ export default function Page() {
             <p>Start with the learner&apos;s grade level, then confirm the current program rules with the school.</p>
           </div>
           <div className="long-copy">
+            <p>Read our guide to the <Link className="text-link" href="/guides/esc-grant-metro-manila-2027-2028">ESC grant amounts for SY 2027–2028</Link>.</p>
             <h3>Junior High School: ESC</h3>
             <p>Families considering Grade 7 should ask whether Educational Service Contracting slots are available and how to apply. If the learner is already receiving ESC assistance at another school, ask the registrar what documentation is needed when transferring and whether the assistance can continue. Do not treat enrollment as confirmation that a grant has been awarded.</p>
             <h3>Senior High School: Voucher Program</h3>

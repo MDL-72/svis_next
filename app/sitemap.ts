@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { guides } from "@/lib/content/guides";
 import { getPublishedStories } from "@/lib/facebook/sync";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -11,6 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/admissions",
     "/scholarships",
     "/campuses",
+    "/guides",
+    ...guides.map(({ slug }) => `/guides/${slug}`),
     "/news-and-events",
     "/privacy-policy",
     "/data-deletion",

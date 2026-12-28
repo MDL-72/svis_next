@@ -14,6 +14,7 @@ const links = [
   ["/academics", "Academics"],
   ["/admissions", "Admissions"],
   ["/scholarships", "Scholarships"],
+  ["/guides", "Guides for parents"],
   ["/news-and-events", "News & Events"],
   ["/campuses", "Campuses"],
   ["/contact-us", "Contact"],
@@ -38,7 +39,7 @@ export default function EditorialFooter() {
           </Link>
           <p>God-centered education in Taguig City since 2008.</p>
         </div>
-        <div>
+        <div className="foot-links">
           <h3>Explore SVIS</h3>
           {links.map(([href, label]) => (
             <Link key={href} href={href}>

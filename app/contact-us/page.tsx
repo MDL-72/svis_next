@@ -66,7 +66,6 @@ export default function Page() {
               <article>
                 <h3>{"Call us"}</h3>
                 <a href={"tel:+639178389940"}>{"0917 838 9940"}</a>
-                <a href={"tel:+63288961384"}>{"(02) 8896 1384"}</a>
               </article>
               <article>
                 <h3>{"Email"}</h3>
