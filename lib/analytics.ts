@@ -1,6 +1,5 @@
 type AnalyticsWindow = Window & {
   dataLayer?: IArguments[];
-  [key: `ga-disable-${string}`]: boolean;
 };
 
 const origin = "https://www.springofvirtue.com";
@@ -16,11 +15,11 @@ export function createPageTracker() {
 
   return function track(
     id: string, allowed: boolean, pages: Record<string, string>, path: string | null,
-    browser: AnalyticsWindow = window as AnalyticsWindow,
+    browser: AnalyticsWindow = window,
   ) {
     if (!supportsAnalytics(id, browser.location.origin)) return;
     const enabled = allowed && !!path && Object.hasOwn(pages, path);
-    browser[`ga-disable-${id}`] = !enabled;
+    Reflect.set(browser, `ga-disable-${id}`, !enabled);
     if (!enabled || !path) {
       lastPath = null;
       return;
