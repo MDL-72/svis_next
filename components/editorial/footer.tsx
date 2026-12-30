@@ -1,6 +1,9 @@
+import Analytics from "./analytics";
+import { guides } from "@/lib/content/guides";
 import SchoolPhoto from "@/components/editorial/school-photo";
 import Link from "next/link";
 import {
+  stories,
   campusAddress,
   extensionCampusAddress,
   contactEmail,
@@ -21,6 +24,15 @@ const links = [
 ];
 
 export default function EditorialFooter() {
+  const gaId = process.env.VERCEL_ENV === "production" && process.env.GA_MEASUREMENT_ID;
+  const pages = {
+    "/": "SVIS Home",
+    ...Object.fromEntries(links),
+    "/privacy-policy": "Privacy policy",
+    "/data-deletion": "Data deletion",
+    ...Object.fromEntries(guides.map(g => [`/guides/${g.slug}`, g.title])),
+    ...Object.fromEntries(stories.filter(s => !s.sourceOnly).map(s => [`/news-and-events/${s.id}`, "School news"])),
+  };
   return (
     <footer className="school-footer">
       <div className="shell foot-inner">
@@ -61,6 +73,7 @@ export default function EditorialFooter() {
       </div>
       <div className="shell foot-bottom">
         <span>© {new Date().getFullYear()} Spring of Virtue Integrated School, Inc.</span>
+        {gaId && <Analytics id={gaId} pages={pages} />}
         <nav className="footer-privacy" aria-label="Privacy">
           <Link href="/privacy-policy">Privacy policy</Link>
           <Link href="/data-deletion">Data deletion</Link>

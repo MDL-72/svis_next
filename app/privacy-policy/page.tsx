@@ -48,6 +48,11 @@ export default function PrivacyPolicy() {
             <p>SVIS uses Vercel for website hosting and Upstash Redis for the Facebook post snapshot. These services may process information on our behalf, including in locations outside the Philippines. SVIS remains responsible for protecting personal information under its control and for reviewing appropriate safeguards.</p>
             <p>When you follow a link to Facebook, Messenger, Google Maps or another external website, that service handles your information according to its own terms and privacy practices. See <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta’s Privacy Policy</a> for information about Facebook and Messenger. This website does not require a visitor account or install a Facebook login on its public pages.</p>
           </section>
+          <section id="analytics">
+            <h2>Optional analytics cookies</h2>
+            <p>If you choose Allow, we use Google Analytics to learn which school pages families visit. Google receives a cookie identifier, browser and device information, and the public page address and title. Our page views exclude inquiry answers, URL query strings and fragments. We turn off advertising personalization and Google signals for this tag.</p>
+            <p>You can decline and still use the whole site. We remember your choice in this browser. To stop future tracking, uncheck “Allow Google Analytics cookies” in the footer. You can also clear cookies and site data in your browser to remove saved identifiers and reset your choice. Learn <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google processes information from partner sites</a>.</p>
+          </section>
           <section>
             <h2>Advertising and cookies</h2>
             <p>SVIS has published a public Google AdSense publisher identifier for website ownership verification. The verification metadata and ads.txt file do not themselves load advertising scripts, place advertising cookies or personalize ads. Google AdSense advertisements are not currently served on this website.</p>
